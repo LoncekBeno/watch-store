@@ -1,23 +1,33 @@
-<doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Andromeda</title>
     <link rel="stylesheet" href="main.css">
-    <navigation src="Navigation/Navigation.html"></navigation>
+    <script>
+        fetch('../Navigation/navigation.html')
+            .then(response => response.text())
+            .then(html => document.querySelector('body').insertAdjacentHTML('afterbegin', html));
+    </script>
 </head>
 <body>
-    <div class="container">
-        <div class="content">
-            <p>Andromeda is a website that sells watches with new designs and features.</p>
-        </div>
-        <div class="footer">
-            <p>&copy; 2023 Andromeda. All rights reserved.</p>
-        </div>
+    <div class="content">
+        <p>Andromeda is a website that sells watches with new designs and features.</p>
     </div>
-<footer>
-    <script src="scripts.js"></script>
-</footer>
+    <div class="products">
+        <script>
+            fetch('../Products/products.html')
+                .then(response => response.text())
+                .then(html => document.querySelector('.products').innerHTML += html);
+        </script>
+    </div>
+    <footer>
+        <script src="scripts.js"></script>
+        <div class="footer">
+            <p>&copy; 2026 Andromeda. All rights reserved.</p>
+        </div>
+    </footer>
 </body>
 </html>
+
